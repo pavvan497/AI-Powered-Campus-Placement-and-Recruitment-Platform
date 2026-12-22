@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
 import AuthModal from './components/AuthModal';
 import StudentDashboard from './components/StudentDashboard';
 import RecruiterDashboard from './components/RecruiterDashboard';
@@ -9,7 +8,6 @@ export default function App() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    // Check if user was previously logged in
     const storedUser = localStorage.getItem('user');
     const storedToken = localStorage.getItem('token');
     if (storedUser && storedToken) {
@@ -31,19 +29,32 @@ export default function App() {
     return <AuthModal onLoginSuccess={(userData) => setUser(userData)} />;
   }
 
-  return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      <Navbar user={user} onLogout={handleLogout} />
-      
-      <main className="flex-1">
-        {user.role === 'STUDENT' && <StudentDashboard user={user} />}
-        {user.role === 'RECRUITER' && <RecruiterDashboard user={user} />}
-        {user.role === 'ADMIN' && <AdminDashboard user={user} />}
-      </main>
+  const userRole = user?.role ? user.role.toUpperCase().replace(/^ROLE_/, '') : '';
 
-      <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-400">
-        AI-Powered Campus Placement & Recruitment Platform • Built with Spring Boot & React
-      </footer>
+  if (userRole === 'STUDENT') {
+    return <StudentDashboard user={user} onLogout={handleLogout} />;
+  }
+  if (userRole === 'RECRUITER') {
+    return <RecruiterDashboard user={user} onLogout={handleLogout} />;
+  }
+  if (userRole === 'ADMIN') {
+    return <AdminDashboard user={user} onLogout={handleLogout} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-[#F5F7FB] flex items-center justify-center p-4">
+      <div className="max-w-md w-full p-8 bg-white rounded-2xl shadow-sm border border-slate-200 text-center">
+        <h3 className="text-lg font-bold text-slate-800">Unrecognized User Role</h3>
+        <p className="text-sm text-slate-500 mt-2">
+          Role &quot;{user.role}&quot; is not recognized. Please sign out and log in with a valid account.
+        </p>
+        <button
+          onClick={handleLogout}
+          className="mt-4 px-4 py-2 bg-blue-600 text-white text-xs font-semibold rounded-xl hover:bg-blue-700"
+        >
+          Back to Login
+        </button>
+      </div>
     </div>
   );
 }

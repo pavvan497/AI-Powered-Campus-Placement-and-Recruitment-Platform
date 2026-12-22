@@ -3,7 +3,8 @@ import { LogOut, GraduationCap, Building2, ShieldCheck, User } from 'lucide-reac
 
 export default function Navbar({ user, onLogout }) {
   const getRoleBadge = (role) => {
-    switch (role) {
+    const normalizedRole = role ? role.toUpperCase().replace(/^ROLE_/, '') : '';
+    switch (normalizedRole) {
       case 'STUDENT':
         return (
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 border border-blue-200">

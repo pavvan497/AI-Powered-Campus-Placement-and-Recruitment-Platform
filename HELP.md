@@ -1,7 +1,7 @@
 # Read Me First
 The following was discovered as part of building this project:
 
-* The original package name 'com.pavan.ai-resume-reviewer' is invalid and this project uses 'com.pavan.ai_resume_reviewer' instead.
+* The original package name 'com.pavan.ai-resume-reviewer' is invalid and this project uses 'com.pavan.CampusPlacementAndRecruitmentPlatform' instead.
 
 # Getting Started
 
